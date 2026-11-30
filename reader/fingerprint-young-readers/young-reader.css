@@ -1,0 +1,5 @@
+.young-illustration { margin: 1.75em 0; }
+.young-illustration img { display: block; width: 100%; height: auto; }
+.young-illustration figcaption { margin: .5em 0 0; font-size: .85em; color: var(--muted); }
+.study-directory ul { padding-inline-start: 1.65em; }
+body.dark .young-illustration img { background: #fff; }

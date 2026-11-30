@@ -2,11 +2,12 @@
   "use strict";
 
   const root = document.documentElement;
-  const leaderRoute = document.body.dataset.studyRoot;
-  const route = leaderRoute || "/reader/fingerprint-bible-study/";
-  const storageKey = leaderRoute
-    ? "solomon-reader:fingerprint-bible-study-leader"
-    : "solomon-reader:fingerprint-bible-study-participant";
+  const readerRoute = document.body.dataset.studyRoot;
+  const route = readerRoute || "/reader/fingerprint-bible-study/";
+  const bookSlug = readerRoute ? route.split("/").filter(Boolean).at(-1) : "fingerprint-bible-study-participant";
+  const storageKey = `solomon-reader:${bookSlug}`;
+  const unit = document.body.dataset.readingUnit === "chapter" ? "chapter" : "lesson";
+  const unitLabel = unit === "chapter" ? "Chapter" : "Lesson";
   const baseSize = parseFloat(getComputedStyle(document.body).fontSize);
   const status = document.getElementById("study-status");
   const sizeButtons = document.querySelectorAll("[data-size]");
@@ -83,8 +84,8 @@
   }
   const lastLesson = preferences.lesson;
   if (resumeLink && Number.isInteger(lastLesson) && lastLesson >= 1 && lastLesson <= 16) {
-    resumeLink.href = `${route}lesson-${String(lastLesson).padStart(2, "0")}/`;
-    resumeLink.textContent = `Resume Lesson ${lastLesson}`;
+    resumeLink.href = `${route}${unit}-${String(lastLesson).padStart(2, "0")}/`;
+    resumeLink.textContent = `Resume ${unitLabel} ${lastLesson}`;
     resumeLink.hidden = false;
   }
   apply();
