@@ -1,9 +1,12 @@
 (() => {
   "use strict";
 
-  const storageKey = "solomon-reader:fingerprint-bible-study-participant";
   const root = document.documentElement;
-  const route = "/reader/fingerprint-bible-study/";
+  const leaderRoute = document.body.dataset.studyRoot;
+  const route = leaderRoute || "/reader/fingerprint-bible-study/";
+  const storageKey = leaderRoute
+    ? "solomon-reader:fingerprint-bible-study-leader"
+    : "solomon-reader:fingerprint-bible-study-participant";
   const baseSize = parseFloat(getComputedStyle(document.body).fontSize);
   const status = document.getElementById("study-status");
   const sizeButtons = document.querySelectorAll("[data-size]");
