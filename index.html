@@ -54,6 +54,10 @@
     .book-subtitle{margin:12px 0 24px;color:#735d2d;font-size:1.25rem;font-style:italic}.book-copy{font-size:1.08rem}
     .bible-study-card{grid-template-columns:minmax(0,1fr);max-width:940px;margin-inline:auto}
     .bible-study-actions{display:flex;flex-wrap:wrap;gap:0 .7rem}
+    .bible-study-covers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:1.25rem;max-width:460px;margin-top:1.25rem}
+    .bible-study-cover{display:grid;grid-template-rows:auto 1fr;gap:.65rem;text-decoration:none}
+    .bible-study-cover img{display:block;width:100%;height:auto;box-shadow:0 8px 24px rgba(23,40,58,.22)}
+    .bible-study-cover .reader-button{margin:0;text-align:center}
     .reader-button{display:inline-block;margin-top:12px;padding:.78rem 1.15rem;border:2px solid #8d6d2d;border-radius:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;box-shadow:0 7px 18px rgba(13,24,37,.18)}
     .reader-button:hover,.reader-button:focus{background:#1c3148;outline:3px solid rgba(198,161,87,.35);outline-offset:2px}
     .reader-note{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
@@ -135,9 +139,15 @@
 <div class="book-copy">
 <p>Sixteen Scripture-based lessons for personal study and small groups, written by Gary Dearing. The Participant Guide contains the readings, questions, and exercises. The Leader’s Guide adds passage notes and help leading each discussion.</p>
 </div>
-<div class="bible-study-actions">
-<a class="reader-button" href="/reader/fingerprint-bible-study/">Read the Participant Guide</a>
-<a class="reader-button" href="/reader/fingerprint-bible-study-leader/">Read the Leader’s Guide</a>
+<div class="bible-study-covers">
+<a class="bible-study-cover" href="/reader/fingerprint-bible-study/">
+<img class="guide-cover" src="/reader/fingerprint-bible-study/participant-guide.jpg" alt="Front cover of Fingerprint of Reality Bible Study Guide by Gary Dearing" width="620" height="935" decoding="async" loading="lazy">
+<span class="reader-button">Read the Participant Guide</span>
+</a>
+<a class="bible-study-cover" href="/reader/fingerprint-bible-study-leader/">
+<img class="guide-cover" src="/reader/fingerprint-bible-study-leader/leaders-guide.jpg" alt="Front cover of Fingerprint of Reality Bible Study Leader’s Guide by Gary Dearing" width="620" height="935" decoding="async" loading="lazy">
+<span class="reader-button">Read the Leader’s Guide</span>
+</a>
 </div>
 </div>
 </article>

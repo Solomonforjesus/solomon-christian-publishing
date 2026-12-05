@@ -61,6 +61,26 @@ a:focus-visible, button:focus-visible {
   background: var(--panel);
 }
 
+.study-title-with-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 175px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.study-front-cover {
+  display: block;
+  width: 100%;
+  max-width: 175px;
+  height: auto;
+  box-shadow: 0 8px 24px rgba(23, 40, 58, .22);
+}
+
+@media (max-width: 600px) {
+  .study-title-with-cover { grid-template-columns: minmax(0, 1fr); }
+  .study-front-cover { justify-self: center; }
+}
+
 .study-title h1, .lesson-heading h1 {
   font-size: clamp(1.85em, 1.35em + 1.8vw, 2.65em);
   line-height: 1.12;
