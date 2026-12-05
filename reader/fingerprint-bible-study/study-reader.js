@@ -90,3 +90,7 @@
   }
   apply();
 })();
+
+import('/reader/usage-analytics.js')
+  .then(({ trackBookUsage }) => trackBookUsage())
+  .catch(() => {});

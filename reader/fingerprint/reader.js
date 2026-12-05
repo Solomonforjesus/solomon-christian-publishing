@@ -70,8 +70,14 @@ async function loadSection(i,restoreScroll=false,resumeScroll=null){
   $('#content').innerHTML=`<div class="placeholder"><h1>${escapeHtml(s.label)}</h1><p class="no-indent">Loading…</p></div>`;
   if(!restoreScroll)scrollToSectionStart();
   let html='';
-  try{html=await getSectionHtml(s)}catch(e){html=`<div class="placeholder"><h1>${escapeHtml(s.label)}</h1><p class="no-indent">This section could not be loaded. Please return to Solomon Christian Publishing and try again.</p></div>`;console.error(e)}
+  let loaded=false;
+  try{html=await getSectionHtml(s);loaded=true}catch(e){html=`<div class="placeholder"><h1>${escapeHtml(s.label)}</h1><p class="no-indent">This section could not be loaded. Please return to Solomon Christian Publishing and try again.</p></div>`;console.error(e)}
   $('#content').innerHTML=html;
+  if (loaded) {
+    import('/reader/usage-analytics.js')
+      .then(({ trackBookUsage }) => trackBookUsage(s.id))
+      .catch(() => {});
+  }
   $('#content').removeAttribute('aria-busy');
   $('#content').focus({preventScroll:true});
   $('#prevBtn').disabled=currentIndex===0;
